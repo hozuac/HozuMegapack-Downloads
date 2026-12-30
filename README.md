@@ -1,30 +1,41 @@
-# HozuMegapack 1.1 for XCOM 2
+# HozuMegapack 1.1
 
-[Download the ten archive parts](https://github.com/hozuac/HozuMegapack-Downloads/releases/tag/v1.1) · [Checksums](https://github.com/hozuac/HozuMegapack-Downloads/releases/download/v1.1/SHA256SUMS.txt)
+**[Скачать сборку](https://github.com/hozuac/HozuMegapack-Downloads/releases/tag/v1.1)** · [English installation guide](INSTALL_EN.md)
 
-This is the free manual installation for **Windows, XCOM 2: War of the Chosen and all DLC**. It includes Ultimate 1.27a, LWOTC 1.2.2 and a ready-to-use 370-mod profile. You do not need a separate mod launcher or Workshop downloads. Some custom text may be in Russian.
+Бесплатная сборка для XCOM 2 с War of the Chosen и всеми дополнениями. Внутри уже есть Ultimate 1.27a, LWOTC 1.2.2 и готовый список из 370 модов. Качать моды из Мастерской по отдельности не нужно. Всё можно установить вручную без лаунчера HozuMegapack.
 
-If you're coming from update 50 you can continue your campaign. If you're coming from 49.1, start a new campaign. Back up your existing mod setup before switching.
+## Как скачать
 
-## Download and extract
+1. Откройте [релиз 1.1](https://github.com/hozuac/HozuMegapack-Downloads/releases/tag/v1.1). Внизу страницы раскройте **Assets**, если список файлов свёрнут.
+2. Скачайте **все 10 частей** с окончаниями от `.001` до `.010` в одну пустую папку. Оставьте исходные имена файлов. В двух архивах с подписью **Source code** самой сборки нет.
+3. Щёлкните правой кнопкой по **HozuMegapack_1.1.zip.001** и выберите **7-Zip → Распаковать здесь**. Остальные части [7-Zip](https://www.7-zip.org/) подхватит сам. Если получился один большой файл ZIP, распакуйте и его.
+4. В результате у вас должны появиться три папки `Config`, `HozuMegapack`, `XCom2-WarOfTheChosen` и файл `Установка.txt`.
 
-1. In **Assets**, download all ten files from `HozuMegapack_1.1.zip.001` through `HozuMegapack_1.1.zip.010` into the same folder. Keep their names unchanged. GitHub's automatic “Source code” downloads do not contain the modpack.
-2. With [7-Zip](https://www.7-zip.org/), right-click **only** `HozuMegapack_1.1.zip.001` and choose **7-Zip → Extract here** in an empty staging folder containing the parts. If that produces a single .zip, extract that ZIP as well. You should see `Config`, `HozuMegapack` and `XCom2-WarOfTheChosen`.
-3. If extraction fails, check that no part is missing or renamed. Use PowerShell in the download folder to compare the files with SHA256SUMS.txt.
+Если распаковка остановилась, проверьте, что на месте все десять частей и браузер не добавил к имени одной из них `(1)`. Внизу этой страницы есть способ найти повреждённую часть и перекачать только её.
 
-```powershell
-Get-FileHash -Algorithm SHA256 HozuMegapack_1.1.zip.* | Format-List Hash, Path
-```
+## Как установить
 
-The SHA-256 of the joined ZIP is `8fb951bfd02797202b86f42e7518c34ed4dc53afba7c1b3862e2810fcc39f410`.
+Сохранения версии 50 можно продолжить. Для перехода с 49.1 потребуется новая кампания.
 
-## Install
+Если вы ещё не запускали War of the Chosen, запустите игру без модов до главного меню и выйдите. Закройте игру и программы запуска. Перед заменой файлов сохраните копии папок `Config` в документах и `Mods` в игре, а также файлов `dinput8.dll` и `hozuboost.ini` в `Binaries\Win64`, если они у вас есть.
 
-1. Launch unmodded War of the Chosen once if you've never run it. Quit the game and close all launchers. In Steam, browse the local files for XCOM 2 and locate `XCom2-WarOfTheChosen`.
-2. Back up `Documents\My Games\XCOM2 War of the Chosen\XComGame\Config`, the game's `XCom2-WarOfTheChosen\XComGame\Mods` and any existing `dinput8.dll` and `hozuboost.ini` in `XCom2-WarOfTheChosen\Binaries\Win64`. Move old mods outside the game directory. Do not merge this installation with an older modpack.
-3. Move the extracted `HozuMegapack` folder to the root of C:. Confirm that `C:\HozuMegapack\HozuMegapack_profile.txt` exists. For another local drive, change the drive letter in the three paths and the shortcut below.
-4. Copy the contents of the extracted `XCom2-WarOfTheChosen` into the game's folder of the same name. The game's `XComGame\Mods` should now contain `X2WOTCCommunityHighlander` and `DLC2CommunityHighlander`. Duplicate or outdated copies can cause crashes.
-5. Copy the extracted `Config\XComModOptions.ini` into `Documents\My Games\XCOM2 War of the Chosen\XComGame\Config`, replacing the existing file. Open **XComEngine.ini** in that same Documents folder. Under **[Engine.DownloadableContentEnumerator]**, replace only the old `ModRootDirs=` lines with the following three lines. Keep their order and trailing backslashes.
+### 1. Перенесите папку сборки
+
+Перенесите распакованную папку `HozuMegapack` в корень диска C. Проверьте, что существует файл `C:\HozuMegapack\HozuMegapack_profile.txt`.
+
+Можно выбрать другой локальный диск. Тогда замените букву диска во всех трёх путях ниже и в свойствах ярлыка.
+
+### 2. Скопируйте файлы в игру
+
+В Steam откройте папку установленной XCOM 2 и найдите `XCom2-WarOfTheChosen`. Если в `XCom2-WarOfTheChosen\XComGame\Mods` уже есть моды, переместите их в отдельную папку вне игры.
+
+Скопируйте содержимое распакованной папки `XCom2-WarOfTheChosen` в одноимённую папку игры. В `XComGame\Mods` должны оказаться папки `X2WOTCCommunityHighlander` и `DLC2CommunityHighlander`. Старая копия любого из них может вызвать вылет при запуске.
+
+### 3. Подключите моды
+
+Откройте `Документы\My Games\XCOM2 War of the Chosen\XComGame\Config`. Замените `XComModOptions.ini` одноимённым файлом из папки `Config` архива.
+
+В этой же папке в документах откройте **XComEngine.ini**. Найдите раздел **[Engine.DownloadableContentEnumerator]**. Уберите из него старые строки `ModRootDirs=` и вставьте эти три строки в том же порядке. Сохраните обратную косую черту в конце каждого пути. Остальные разделы не трогайте.
 
 ```ini
 ModRootDirs=C:\HozuMegapack\Ultimate\
@@ -32,14 +43,35 @@ ModRootDirs=C:\HozuMegapack\Ultimate\1-SENTINEL\
 ModRootDirs=C:\HozuMegapack\
 ```
 
-6. Create a shortcut to the game's `XCom2-WarOfTheChosen\Binaries\Win64\XCom2.exe`. Open its Properties. At the end of **Target**, after the closing quotation mark, add a space followed by:
+### 4. Создайте ярлык
+
+Найдите `XCom2-WarOfTheChosen\Binaries\Win64\XCom2.exe` и создайте для него ярлык. Откройте свойства ярлыка. В самом конце поля **Объект**, после закрывающей кавычки, поставьте пробел и вставьте следующую строку.
 
 ```text
 -review -noRedScreens -allowConsole -nostartupmovies -HozuPack="C:\HozuMegapack"
 ```
 
-7. Start Steam and launch the game through this shortcut. Check for **HozuMegapack 1.1** in the in-game modpack window. Other launchers may overwrite your mod list.
+Запустите Steam и откройте игру этим ярлыком. В окне изменений сборки вы увидите **HozuMegapack 1.1**. При запуске через другой лаунчер он может заменить список модов.
 
-## Restore your previous setup
+<details>
+<summary>Как проверить скачанные части</summary>
 
-Close the game. Remove the two installed Highlander folders and the two added files in Win64. Restore your backed-up Mods, Config and Win64 files. Leave your saves intact.
+Скачайте [SHA256SUMS.txt](https://github.com/hozuac/HozuMegapack-Downloads/releases/download/v1.1/SHA256SUMS.txt) в ту же папку. Откройте в ней PowerShell и выполните команду. Она покажет, какие части на месте, какие повреждены и каких не хватает.
+
+```powershell
+Get-Content -LiteralPath .\SHA256SUMS.txt | ForEach-Object {
+    $hash, $part = $_ -split '  ', 2
+    if (!(Test-Path -LiteralPath $part)) { "Нет файла $part" }
+    elseif ((Get-FileHash -LiteralPath $part -Algorithm SHA256).Hash -eq $hash) { "В порядке $part" }
+    else { "Скачайте заново $part" }
+}
+```
+
+</details>
+
+<details>
+<summary>Как вернуть прежнюю установку</summary>
+
+Закройте игру. Уберите добавленные папки обоих Highlander и файлы `dinput8.dll` и `hozuboost.ini` из `Binaries\Win64`. Верните сохранённые копии `Mods`, `Config` и файлов из `Binaries\Win64`. Папку с сохранениями трогать не нужно.
+
+</details>
