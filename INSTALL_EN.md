@@ -16,7 +16,7 @@ If you're coming from update 50 you can continue your campaign. If you're coming
 Get-FileHash -Algorithm SHA256 HozuMegapack_1.1.zip.* | Format-List Hash, Path
 ```
 
-The SHA-256 of the joined ZIP is `8fb951bfd02797202b86f42e7518c34ed4dc53afba7c1b3862e2810fcc39f410`.
+The SHA-256 of the joined ZIP is `8291fd88884e3898fa3e3830eb2f35dd5801f6853fdf055fb6823edd04fe55c7`.
 
 ## Install
 
