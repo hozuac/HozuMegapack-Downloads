@@ -1,0 +1,113 @@
+﻿HozuMegapack 1.1 · Установка для XCOM 2 с War of the Chosen и всеми DLC
+
+Выберите один способ установки. Все 370 модов уже в архиве.
+Если сборка на другом диске, везде замените C:\HozuMegapack на свой путь.
+Кампанию с версии 50 можно продолжить. После версии 49.1 начните новую.
+
+============================================================
+ЧЕРЕЗ AML (Alternative Mod Launcher)
+============================================================
+
+Если файлы уже скопированы, начните с пункта 6.
+AML сам настроит игру. Папку Config из архива не трогайте.
+
+1) Закройте игру и лаунчеры. Распакуйте архив в пустую папку.
+   Если скачали 10 частей, положите их рядом и распакуйте через 7-Zip
+   только HozuMegapack_1.1.zip.001.
+
+2) Перенесите папку HozuMegapack в корень диска C.
+   Проверьте, что у вас есть файл C:\HozuMegapack\HozuMegapack_profile.txt.
+
+3) Откройте папку с установленной игрой XCOM 2.
+
+4) Перейдите в папку XCom2-WarOfTheChosen.
+
+5) Из папки XCom2-WarOfTheChosen в архиве скопируйте Binaries и XComGame
+   в папку XCom2-WarOfTheChosen, которую открыли в пункте 4.
+
+6) В AML откройте Options -> Settings. В списке Mod Directories
+   оставьте путь к игровой папке XCom2-WarOfTheChosen\XComGame\Mods.
+   Если его нет, добавьте эту папку. Затем добавьте ещё три пути.
+
+C:\HozuMegapack\Ultimate
+C:\HozuMegapack\Ultimate\1-SENTINEL
+C:\HozuMegapack
+
+7) В конце поля Active arguments через пробел добавьте эту строку.
+
+-HozuPack="C:\HozuMegapack"
+
+8) Нажмите OK и перезапустите AML. Выберите File -> Search for new mods.
+
+9) Откройте вкладку Profiles, нажмите Load и выберите файл профиля.
+
+C:\HozuMegapack\HozuMegapack_profile.txt
+
+10. В окне «Adopt profile? 370 mods found.» нажмите Yes. Затем нажмите Run War of the Chosen.
+
+
+============================================================
+БЕЗ AML (ЧЕРЕЗ ЯРЛЫК)
+============================================================
+
+Если файлы уже скопированы, начните с пункта 6.
+Не заменяйте свой XComModOptions.ini файлом из архива.
+
+1) Закройте игру и лаунчеры. Распакуйте архив в пустую папку.
+   Если скачали 10 частей, положите их рядом и распакуйте через 7-Zip
+   только HozuMegapack_1.1.zip.001.
+
+2) Перенесите папку HozuMegapack в корень диска C.
+   Проверьте, что у вас есть файл C:\HozuMegapack\HozuMegapack_profile.txt.
+
+3) Откройте папку с установленной игрой XCOM 2.
+
+4) Перейдите в папку XCom2-WarOfTheChosen.
+
+5) Из папки XCom2-WarOfTheChosen в архиве скопируйте Binaries и XComGame
+   в папку XCom2-WarOfTheChosen, которую открыли в пункте 4.
+
+6) Если вы ещё не запускали War of the Chosen, запустите игру без модов
+   до главного меню. Закройте игру и лаунчеры.
+   Сохраните копию папки Config из Документов.
+
+Документы\My Games\XCOM2 War of the Chosen\XComGame\Config
+
+7) Откройте в Блокноте XComModOptions.ini из Документов.
+   Найдите раздел [IniVersion]. Он должен остаться без изменений.
+
+   Если раздела нет, верните файл из копии, сделанной до установки.
+   Если такой копии нет, переместите файл из Config в другую папку,
+   запустите War of the Chosen без модов до главного меню и выйдите.
+   Снова откройте XComModOptions.ini в Документах.
+
+   Во втором окне откройте Config\XComModOptions.ini из архива.
+   Скопируйте только 370 строк, которые начинаются с ActiveMods=.
+   В файле из Документов вставьте их под [Engine.XComModOptions]
+   вместо старых строк ActiveMods=. Сохраните файл в Документах.
+
+8) В папке Config в Документах откройте XComEngine.ini.
+   В разделе [Engine.DownloadableContentEnumerator] замените только
+   строки ModRootDirs= на следующие четыре и сохраните файл.
+
+ModRootDirs=../../XcomGame/Mods/
+ModRootDirs=C:\HozuMegapack\Ultimate\
+ModRootDirs=C:\HozuMegapack\Ultimate\1-SENTINEL\
+ModRootDirs=C:\HozuMegapack\
+
+   Первая строка указывает на игровую папку Mods с обоими Highlander.
+   Если у вас уже указан полный путь к ней, оставьте его вместо первой строки.
+
+9) Создайте ярлык для файла XCom2.exe из папки игры.
+
+XCom2-WarOfTheChosen\Binaries\Win64\XCom2.exe
+
+   Щёлкните по ярлыку правой кнопкой мыши и откройте «Свойства».
+   В конце поля «Объект» после закрывающей кавычки поставьте пробел,
+   добавьте строку ниже и нажмите «ОК».
+
+-review -noRedScreens -allowConsole -nostartupmovies -HozuPack="C:\HozuMegapack"
+
+10) Запустите Steam и откройте игру через этот ярлык. В окне изменений
+    должна появиться версия HozuMegapack 1.1. Для следующих запусков
+    используйте этот же ярлык.
